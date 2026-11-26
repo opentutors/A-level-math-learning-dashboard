@@ -1,0 +1,1225 @@
+{
+  "exam_board": "Complete UK A-Level Mathematics (Pure · Statistics · Mechanics)",
+  "topics": [
+    {
+      "code": "PURE-PROOF",
+      "strand": "Pure Mathematics",
+      "year_level": "Year 12 / 13",
+      "title": "Proof & Algebraic Methods",
+      "description": "Deduction, exhaustion, counter-example, contradiction; indices, surds, algebraic division, factor theorem, and partial fractions.",
+      "examples": [
+        {
+          "title": "Factor Theorem & Algebraic Factorisation",
+          "problem_latex": "\\text{Show that } (x - 2) \\text{ is a factor of } f(x) = x^3 - 4x^2 + x + 6 \\text{ and factorise } f(x) \\text{ completely.}",
+          "steps": [
+            {
+              "heading": "Step 1: Apply the Factor Theorem by evaluating f(2)",
+              "latex": "f(2) = 2^3 - 4(2)^2 + 2 + 6 = 8 - 16 + 2 + 6 = 0 \\implies (x - 2) \\text{ is a factor.}"
+            },
+            {
+              "heading": "Step 2: Divide f(x) by (x - 2) to obtain the quadratic quotient",
+              "latex": "x^3 - 4x^2 + x + 6 = (x - 2)(x^2 - 2x - 3)"
+            },
+            {
+              "heading": "Step 3: Factorise the quadratic completely",
+              "latex": "f(x) = (x - 2)(x - 3)(x + 1)"
+            }
+          ],
+          "exam_tip": "Always write a clear concluding sentence for 'Show that' questions (e.g., 'Since f(2) = 0, (x - 2) is a factor').",
+          "visualizer": "proof"
+        }
+      ],
+      "questions": [
+        {
+          "difficulty": "Easy",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Given } f(x) = x^3 - 2x^2 + kx - 6 \\text{ has factor } (x - 3), \\text{ find the value of } k.",
+          "correct_expr": "-1",
+          "answer_format_hint": "Enter an integer",
+          "hints": [
+            "By the Factor Theorem, f(3) = 0.",
+            "Substitute x = 3: 27 - 18 + 3k - 6 = 0."
+          ],
+          "solution_latex": "f(3) = 27 - 18 + 3k - 6 = 3 + 3k = 0 \\implies k = -1.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Easy",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Evaluate } 27^{2/3} + 16^{-1/2} \\text{ as an exact fraction or decimal.}",
+          "correct_expr": "37/4",
+          "answer_format_hint": "Enter exact fraction (e.g. 37/4) or decimal (9.25)",
+          "hints": [
+            "27^(2/3) = (cube root of 27)^2 = 3^2 = 9.",
+            "16^(-1/2) = 1 / sqrt(16) = 1/4."
+          ],
+          "solution_latex": "27^{2/3} + 16^{-1/2} = 9 + \\frac{1}{4} = \\frac{37}{4} = 9.25.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "mcq",
+          "prompt_latex": "\\text{Which value of } n \\text{ is a counter-example to the statement: 'For all integers } n \\ge 1, \\; n^2 + n + 41 \\text{ is prime'?}",
+          "correct_expr": "n = 41",
+          "choices": ["n = 1", "n = 5", "n = 10", "n = 41"],
+          "answer_format_hint": "Choose the counter-example",
+          "hints": [
+            "Look for a value of n that makes every term share a common factor.",
+            "Try n = 41: 41^2 + 41 + 41 = 41(41 + 1 + 1) = 41 × 43."
+          ],
+          "solution_latex": "\\text{When } n = 41, \\; 41^2 + 41 + 41 = 41(43), \\text{ which is composite.}",
+          "marks": 2
+        },
+        {
+          "difficulty": "Challenge",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Given } \\frac{5x + 1}{(x - 1)(x + 2)} \\equiv \\frac{A}{x - 1} + \\frac{B}{x + 2}, \\text{ find the value of } A + B.",
+          "correct_expr": "5",
+          "answer_format_hint": "Enter an integer",
+          "hints": [
+            "Multiply through: 5x + 1 ≡ A(x + 2) + B(x - 1).",
+            "Substitute x = 1 to find A = 2, and x = -2 to find B = 3."
+          ],
+          "solution_latex": "5(1)+1 = 3A \\implies A=2; \\; 5(-2)+1 = -3B \\implies B=3 \\implies A + B = 5.",
+          "marks": 3
+        }
+      ]
+    },
+    {
+      "code": "PURE-QUAD",
+      "strand": "Pure Mathematics",
+      "year_level": "Year 12 / 13",
+      "title": "Quadratics, Equations & Functions",
+      "description": "Completing the square, discriminant analysis, inequalities, modulus functions, composite & inverse functions, and graph transformations.",
+      "examples": [
+        {
+          "title": "Completing the Square & Finding the Turning Point",
+          "problem_latex": "\\text{Express } f(x) = 2x^2 - 12x + 11 \\text{ in the form } a(x + p)^2 + q \\text{ and state the minimum point.}",
+          "steps": [
+            {
+              "heading": "Step 1: Factor out the coefficient of x² from the first two terms",
+              "latex": "f(x) = 2(x^2 - 6x) + 11"
+            },
+            {
+              "heading": "Step 2: Complete the square inside the bracket",
+              "latex": "x^2 - 6x = (x - 3)^2 - 9"
+            },
+            {
+              "heading": "Step 3: Substitute back and simplify",
+              "latex": "f(x) = 2\\big[(x - 3)^2 - 9\\big] + 11 = 2(x - 3)^2 - 7"
+            },
+            {
+              "heading": "Step 4: Read off the turning point",
+              "latex": "\\text{Minimum turning point is } (3, -7)."
+            }
+          ],
+          "exam_tip": "Always mentally expand your completed square to verify the constant term—forgetting to multiply -9 by the outer factor 2 is the most common slip.",
+          "visualizer": "quadratic"
+        },
+        {
+          "title": "Using the Discriminant for Number of Real Roots",
+          "problem_latex": "\\text{Find the range of values of } k \\text{ for which } x^2 + kx + (k + 3) = 0 \\text{ has two distinct real roots.}",
+          "steps": [
+            {
+              "heading": "Step 1: Set b² - 4ac > 0",
+              "latex": "k^2 - 4(1)(k + 3) > 0 \\implies k^2 - 4k - 12 > 0"
+            },
+            {
+              "heading": "Step 2: Factorise to find critical values",
+              "latex": "(k - 6)(k + 2) > 0 \\implies k = -2, \\; 6"
+            },
+            {
+              "heading": "Step 3: Identify outside regions",
+              "latex": "k < -2 \\quad \\text{or} \\quad k > 6"
+            }
+          ],
+          "exam_tip": "Never write a combined inequality like 6 < k < -2 for outside regions—write two separate inequalities joined by 'or'.",
+          "visualizer": "quadratic"
+        }
+      ],
+      "questions": [
+        {
+          "difficulty": "Easy",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Find the value of the discriminant } b^2 - 4ac \\text{ for } 3x^2 - 5x + 2 = 0.",
+          "correct_expr": "1",
+          "answer_format_hint": "Enter an integer (e.g. 1)",
+          "hints": [
+            "Identify a = 3, b = -5, and c = 2.",
+            "Remember (-5)^2 = +25."
+          ],
+          "solution_latex": "\\Delta = (-5)^2 - 4(3)(2) = 25 - 24 = 1.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Easy",
+          "question_type": "symbolic",
+          "prompt_latex": "\\text{Write } x^2 + 8x + 5 \\text{ in completed square form } (x + p)^2 + q.",
+          "correct_expr": "(x + 4)**2 - 11",
+          "answer_format_hint": "Enter an expression in x, e.g. (x+4)^2 - 11",
+          "hints": [
+            "Halve the coefficient of x: 8 / 2 = 4.",
+            "Expand (x + 4)^2 = x^2 + 8x + 16, then adjust from 16 to 5."
+          ],
+          "solution_latex": "x^2 + 8x + 5 = (x + 4)^2 - 16 + 5 = (x + 4)^2 - 11.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{The curve } y = 2x^2 - 12x + 23 \\text{ has a minimum turning point at } (p, q). \\text{ Find } q.",
+          "correct_expr": "5",
+          "answer_format_hint": "Enter a number",
+          "hints": [
+            "Factor out 2: y = 2(x^2 - 6x) + 23.",
+            "Complete the square: 2(x - 3)^2 - 18 + 23."
+          ],
+          "solution_latex": "y = 2(x - 3)^2 + 5 \\implies q = 5.",
+          "marks": 3
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "mcq",
+          "prompt_latex": "\\text{For which values of } k \\text{ does } x^2 + 2kx + 9 = 0 \\text{ have no real roots?}",
+          "correct_expr": "-3 < k < 3",
+          "choices": ["-3 < k < 3", "k < -3 or k > 3", "-9 < k < 9", "k < 3"],
+          "answer_format_hint": "Choose the correct inequality",
+          "hints": [
+            "No real roots means b^2 - 4ac < 0.",
+            "4k^2 - 36 < 0 gives k^2 < 9."
+          ],
+          "solution_latex": "(2k)^2 - 4(1)(9) < 0 \\implies k^2 < 9 \\implies -3 < k < 3.",
+          "marks": 3
+        },
+        {
+          "difficulty": "Challenge",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Given } f(x) = 3x - 2 \\text{ and } g(x) = x^2 + 1, \\text{ find } fg(3).",
+          "correct_expr": "28",
+          "answer_format_hint": "Enter an integer",
+          "hints": [
+            "Evaluate the inner function g(3) first.",
+            "g(3) = 3^2 + 1 = 10, then compute f(10)."
+          ],
+          "solution_latex": "g(3) = 10 \\implies fg(3) = f(10) = 3(10) - 2 = 28.",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "code": "PURE-COORD",
+      "strand": "Pure Mathematics",
+      "year_level": "Year 12 / 13",
+      "title": "Coordinate Geometry & Circles",
+      "description": "Straight lines, perpendicular gradients, circle equations (x - a)² + (y - b)² = r², tangents, chords, and parametric curves.",
+      "examples": [
+        {
+          "title": "Finding Centre and Radius of a Circle",
+          "problem_latex": "\\text{Find the centre and radius of the circle } x^2 + y^2 - 6x + 4y - 12 = 0.",
+          "steps": [
+            {
+              "heading": "Step 1: Group x terms and y terms",
+              "latex": "(x^2 - 6x) + (y^2 + 4y) = 12"
+            },
+            {
+              "heading": "Step 2: Complete the square for both x and y",
+              "latex": "(x - 3)^2 - 9 + (y + 2)^2 - 4 = 12"
+            },
+            {
+              "heading": "Step 3: Rearrange into standard circle form",
+              "latex": "(x - 3)^2 + (y + 2)^2 = 25 = 5^2"
+            },
+            {
+              "heading": "Step 4: Read off centre and radius",
+              "latex": "\\text{Centre} = (3, -2), \\quad \\text{Radius } r = 5."
+            }
+          ],
+          "exam_tip": "Remember: the radius of a circle is always perpendicular to the tangent at the point of contact (m_radius × m_tangent = -1).",
+          "visualizer": "circle"
+        }
+      ],
+      "questions": [
+        {
+          "difficulty": "Easy",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Find the radius of the circle } x^2 + y^2 - 8x + 6y - 11 = 0.",
+          "correct_expr": "6",
+          "answer_format_hint": "Enter a positive number",
+          "hints": [
+            "Complete the square: (x - 4)^2 - 16 + (y + 3)^2 - 9 = 11.",
+            "Find r^2 = 11 + 16 + 9 = 36."
+          ],
+          "solution_latex": "(x - 4)^2 + (y + 3)^2 = 36 \\implies r = \\sqrt{36} = 6.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Easy",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{A line has gradient } \\frac{2}{5}. \\text{ What is the gradient of a line perpendicular to it?}",
+          "correct_expr": "-5/2",
+          "answer_format_hint": "Enter an exact fraction (-5/2) or decimal (-2.5)",
+          "hints": [
+            "Perpendicular gradients multiply to -1: m1 * m2 = -1.",
+            "Take the negative reciprocal of 2/5."
+          ],
+          "solution_latex": "m_{\\perp} = -\\frac{1}{2/5} = -\\frac{5}{2} = -2.5.",
+          "marks": 1
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Find the distance between points } A(1, -2) \\text{ and } B(7, 6).",
+          "correct_expr": "10",
+          "answer_format_hint": "Enter an exact number",
+          "hints": [
+            "Use d = sqrt((x2 - x1)^2 + (y2 - y1)^2).",
+            "Compute sqrt((7 - 1)^2 + (6 - (-2))^2) = sqrt(36 + 64)."
+          ],
+          "solution_latex": "AB = \\sqrt{6^2 + 8^2} = \\sqrt{100} = 10.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Challenge",
+          "question_type": "symbolic",
+          "prompt_latex": "\\text{A curve has parametric equations } x = t + 2, \\; y = t^2 - 1. \\text{ Express } y \\text{ in terms of } x.",
+          "correct_expr": "(x - 2)**2 - 1",
+          "answer_format_hint": "Enter an expression in x",
+          "hints": [
+            "Rearrange x = t + 2 to make t the subject: t = x - 2.",
+            "Substitute t = x - 2 into y = t^2 - 1."
+          ],
+          "solution_latex": "t = x - 2 \\implies y = (x - 2)^2 - 1 = x^2 - 4x + 3.",
+          "marks": 3
+        }
+      ]
+    },
+    {
+      "code": "PURE-SEQ",
+      "strand": "Pure Mathematics",
+      "year_level": "Year 12 / 13",
+      "title": "Sequences, Series & Binomial Expansion",
+      "description": "Arithmetic & geometric series, sum to infinity, sigma notation, recurrence relations, and binomial expansions.",
+      "examples": [
+        {
+          "title": "Sum to Infinity of a Geometric Series",
+          "problem_latex": "\\text{A geometric series has first term } a = 12 \\text{ and common ratio } r = \\frac{1}{3}. \\text{ Find } S_{\\infty}.",
+          "steps": [
+            {
+              "heading": "Step 1: Verify convergence condition |r| < 1",
+              "latex": "\\left|\\frac{1}{3}\\right| < 1 \\implies \\text{the series converges.}"
+            },
+            {
+              "heading": "Step 2: Apply S∞ = a / (1 - r)",
+              "latex": "S_{\\infty} = \\frac{12}{1 - \\frac{1}{3}} = \\frac{12}{\\frac{2}{3}} = 18."
+            }
+          ],
+          "exam_tip": "For general binomial expansion (1 + ax)^n with negative/fractional n, always check validity |ax| < 1.",
+          "visualizer": "series"
+        }
+      ],
+      "questions": [
+        {
+          "difficulty": "Easy",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{An arithmetic sequence has } a = 5 \\text{ and } d = 3. \\text{ Find the 20th term } u_{20}.",
+          "correct_expr": "62",
+          "answer_format_hint": "Enter an integer",
+          "hints": [
+            "Use u_n = a + (n - 1)d.",
+            "Substitute a = 5, n = 20, d = 3."
+          ],
+          "solution_latex": "u_{20} = 5 + (19)(3) = 5 + 57 = 62.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Find the sum to infinity of the geometric series } 16 + 8 + 4 + 2 + \\dots",
+          "correct_expr": "32",
+          "answer_format_hint": "Enter a number",
+          "hints": [
+            "First term a = 16, common ratio r = 8 / 16 = 0.5.",
+            "Use S_inf = a / (1 - r)."
+          ],
+          "solution_latex": "S_{\\infty} = \\frac{16}{1 - 0.5} = 32.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Find the coefficient of } x^2 \\text{ in the binomial expansion of } (1 + 3x)^5.",
+          "correct_expr": "90",
+          "answer_format_hint": "Enter an integer",
+          "hints": [
+            "The x^2 term is C(5, 2) * (3x)^2.",
+            "C(5, 2) = 10 and 3^2 = 9."
+          ],
+          "solution_latex": "\\binom{5}{2}(3x)^2 = 10 \\times 9x^2 = 90x^2 \\implies \\text{coefficient is } 90.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Challenge",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Evaluate } \\sum_{r=1}^{10} (4r - 1).",
+          "correct_expr": "210",
+          "answer_format_hint": "Enter an integer",
+          "hints": [
+            "This is an arithmetic series with first term a = 3, last term l = 39, and n = 10 terms.",
+            "Use S_n = (n/2)(a + l)."
+          ],
+          "solution_latex": "a = 3, \\; l = 39, \\; n = 10 \\implies S_{10} = \\frac{10}{2}(3 + 39) = 210.",
+          "marks": 3
+        }
+      ]
+    },
+    {
+      "code": "PURE-TRIG",
+      "strand": "Pure Mathematics",
+      "year_level": "Year 12 / 13",
+      "title": "Trigonometry",
+      "description": "Radians, arc length & sector area, small-angle approximations, identities (sec/csc/cot, compound & double angles), and R cos(θ - α).",
+      "examples": [
+        {
+          "title": "Arc Length & Sector Area in Radians",
+          "problem_latex": "\\text{A sector of radius } r = 8\\,\\text{cm has angle } \\theta = 0.75\\,\\text{rad}. \\text{ Find its arc length } l \\text{ and area } A.",
+          "steps": [
+            {
+              "heading": "Step 1: Compute arc length l = rθ",
+              "latex": "l = 8 \\times 0.75 = 6\\,\\text{cm}"
+            },
+            {
+              "heading": "Step 2: Compute sector area A = ½r²θ",
+              "latex": "A = \\frac{1}{2}(8^2)(0.75) = 32 \\times 0.75 = 24\\,\\text{cm}^2"
+            }
+          ],
+          "exam_tip": "Arc length l = rθ, area A = ½r²θ, and calculus derivatives of sin/cos ONLY hold when θ is measured in radians!",
+          "visualizer": "trig"
+        }
+      ],
+      "questions": [
+        {
+          "difficulty": "Easy",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{A sector has radius } 10\\,\\text{cm and angle } 1.2\\,\\text{radians}. \\text{ Find its area in cm}^2.",
+          "correct_expr": "60",
+          "answer_format_hint": "Enter a number",
+          "hints": [
+            "Use A = 0.5 * r^2 * theta.",
+            "Compute 0.5 * 100 * 1.2."
+          ],
+          "solution_latex": "A = \\frac{1}{2}(10^2)(1.2) = 60\\,\\text{cm}^2.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Given } \\sin\\theta = \\frac{3}{5} \\text{ and } \\theta \\text{ is acute, find the exact value of } \\sin(2\\theta).",
+          "correct_expr": "24/25",
+          "answer_format_hint": "Enter exact fraction (24/25) or decimal (0.96)",
+          "hints": [
+            "Since θ is acute and sin(θ) = 3/5, cos(θ) = 4/5.",
+            "Use the double-angle identity sin(2θ) = 2 sin(θ) cos(θ)."
+          ],
+          "solution_latex": "\\cos\\theta = \\frac{4}{5} \\implies \\sin(2\\theta) = 2\\left(\\frac{3}{5}\\right)\\left(\\frac{4}{5}\\right) = \\frac{24}{25}.",
+          "marks": 3
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Express } 3\\sin x + 4\\cos x \\text{ in the form } R\\sin(x + \\alpha) \\text{ with } R > 0. \\text{ State the value of } R.",
+          "correct_expr": "5",
+          "answer_format_hint": "Enter a positive number",
+          "hints": [
+            "Use R = sqrt(a^2 + b^2).",
+            "Compute sqrt(3^2 + 4^2)."
+          ],
+          "solution_latex": "R = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Challenge",
+          "question_type": "mcq",
+          "prompt_latex": "\\text{For small } \\theta \\text{ in radians, which is the standard small-angle approximation for } 1 - \\cos\\theta?",
+          "correct_expr": "theta^2 / 2",
+          "choices": ["theta", "theta^2 / 2", "1 - theta", "2 * theta"],
+          "answer_format_hint": "Choose the small-angle approximation",
+          "hints": [
+            "Recall cos(θ) ≈ 1 - θ²/2 for small θ.",
+            "Subtract from 1."
+          ],
+          "solution_latex": "\\cos\\theta \\approx 1 - \\frac{\\theta^2}{2} \\implies 1 - \\cos\\theta \\approx \\frac{\\theta^2}{2}.",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "code": "PURE-EXPLOG",
+      "strand": "Pure Mathematics",
+      "year_level": "Year 12",
+      "title": "Exponentials & Logarithms",
+      "description": "Natural exponential eˣ and logarithm ln(x), laws of logarithms, solving exponential equations, and log-linear modelling.",
+      "examples": [
+        {
+          "title": "Solving an Exponential Growth Equation",
+          "problem_latex": "\\text{A population is modelled by } P = 200e^{0.05t}. \\text{ Find } t \\text{ when } P = 600 \\text{ (to 3 s.f.).}",
+          "steps": [
+            {
+              "heading": "Step 1: Isolate the exponential term",
+              "latex": "200e^{0.05t} = 600 \\implies e^{0.05t} = 3"
+            },
+            {
+              "heading": "Step 2: Take natural logarithms (ln) of both sides",
+              "latex": "0.05t = \\ln(3)"
+            },
+            {
+              "heading": "Step 3: Solve for t",
+              "latex": "t = \\frac{\\ln(3)}{0.05} = 20\\ln(3) \\approx 22.0 \\text{ (3 s.f.)}"
+            }
+          ],
+          "exam_tip": "Never take logs of a sum like ln(a + b) — isolate the single exponential term first!",
+          "visualizer": "explog"
+        }
+      ],
+      "questions": [
+        {
+          "difficulty": "Easy",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Evaluate } \\log_2(32) - \\log_2(4).",
+          "correct_expr": "3",
+          "answer_format_hint": "Enter an integer",
+          "hints": [
+            "Use log_a(x) - log_a(y) = log_a(x/y).",
+            "32 / 4 = 8 = 2^3."
+          ],
+          "solution_latex": "\\log_2\\left(\\frac{32}{4}\\right) = \\log_2(8) = 3.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Solve } e^{2x} = 7 \\text{ for } x \\text{ to 3 significant figures (or exact expression using } \\ln\\text{).}",
+          "correct_expr": "ln(7)/2",
+          "answer_format_hint": "Enter ln(7)/2 or 0.973",
+          "hints": [
+            "Take ln of both sides: 2x = ln(7).",
+            "Divide by 2."
+          ],
+          "solution_latex": "2x = \\ln(7) \\implies x = \\frac{\\ln(7)}{2} \\approx 0.973.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Solve } \\log_3(x + 1) + \\log_3(2) = 2 \\text{ for } x.",
+          "correct_expr": "7/2",
+          "answer_format_hint": "Enter exact fraction (7/2) or decimal (3.5)",
+          "hints": [
+            "Combine logs: log_3(2(x + 1)) = 2.",
+            "Rewrite in exponential form: 2(x + 1) = 3^2 = 9."
+          ],
+          "solution_latex": "2(x + 1) = 3^2 = 9 \\implies x + 1 = 4.5 \\implies x = 3.5.",
+          "marks": 3
+        },
+        {
+          "difficulty": "Challenge",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Solve } 2^{2x} - 9(2^x) + 8 = 0 \\text{ and find the sum of all real solutions for } x.",
+          "correct_expr": "3",
+          "answer_format_hint": "Enter an exact number",
+          "hints": [
+            "Let u = 2^x so u^2 - 9u + 8 = 0.",
+            "u = 1 or u = 8 gives x = 0 or x = 3."
+          ],
+          "solution_latex": "(2^x - 1)(2^x - 8) = 0 \\implies x = 0, \\; 3 \\implies \\text{Sum} = 3.",
+          "marks": 4
+        }
+      ]
+    },
+    {
+      "code": "PURE-CALC",
+      "strand": "Pure Mathematics",
+      "year_level": "Year 12 / 13",
+      "title": "Differentiation & Integration",
+      "description": "Power, chain, product, quotient, implicit & parametric differentiation; integration by substitution, by parts, and differential equations.",
+      "examples": [
+        {
+          "title": "Finding the Equation of a Tangent Line",
+          "problem_latex": "\\text{Find the equation of the tangent to } y = x^3 - 3x^2 + 2x + 5 \\text{ at } x = 2.",
+          "steps": [
+            {
+              "heading": "Step 1: Find y when x = 2",
+              "latex": "y(2) = 8 - 12 + 4 + 5 = 5 \\implies (2, 5)"
+            },
+            {
+              "heading": "Step 2: Differentiate and evaluate at x = 2",
+              "latex": "\\frac{dy}{dx} = 3x^2 - 6x + 2 \\implies m = 3(4) - 12 + 2 = 2"
+            },
+            {
+              "heading": "Step 3: Form the tangent equation",
+              "latex": "y - 5 = 2(x - 2) \\implies y = 2x + 1"
+            }
+          ],
+          "exam_tip": "For the normal line instead of the tangent, use the negative reciprocal gradient -1/m.",
+          "visualizer": "calculus"
+        },
+        {
+          "title": "Evaluating a Definite Integral",
+          "problem_latex": "\\text{Evaluate } \\int_{1}^{3} (3x^2 - 4x + 2)\\,dx.",
+          "steps": [
+            {
+              "heading": "Step 1: Integrate term-by-term",
+              "latex": "\\Big[x^3 - 2x^2 + 2x\\Big]_{1}^{3}"
+            },
+            {
+              "heading": "Step 2: Apply upper minus lower limit",
+              "latex": "(27 - 18 + 6) - (1 - 2 + 2) = 15 - 1 = 14"
+            }
+          ],
+          "exam_tip": "Always include + C on indefinite integrals, and check whether the curve crosses the x-axis when asked for total enclosed area.",
+          "visualizer": "calculus"
+        }
+      ],
+      "questions": [
+        {
+          "difficulty": "Easy",
+          "question_type": "symbolic",
+          "prompt_latex": "\\text{Differentiate } y = 4x^3 - 5x^2 + 7x - 9 \\text{ with respect to } x.",
+          "correct_expr": "12*x**2 - 10*x + 7",
+          "answer_format_hint": "Enter an expression in x, e.g. 12x^2 - 10x + 7",
+          "hints": [
+            "Apply d/dx(a x^n) = a*n*x^(n-1) to each term.",
+            "The derivative of -9 is 0."
+          ],
+          "solution_latex": "\\frac{dy}{dx} = 12x^2 - 10x + 7.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Easy",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Find the gradient of } y = x^3 - 4x + 1 \\text{ at } x = 2.",
+          "correct_expr": "8",
+          "answer_format_hint": "Enter a number",
+          "hints": [
+            "Compute dy/dx = 3x^2 - 4.",
+            "Substitute x = 2."
+          ],
+          "solution_latex": "\\frac{dy}{dx}\\Big|_{x=2} = 3(2)^2 - 4 = 8.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "integral",
+          "prompt_latex": "\\text{Find } \\int (6x^2 + 4x - 3)\\,dx \\text{ (include } + C \\text{)}.",
+          "correct_expr": "2*x**3 + 2*x**2 - 3*x + C",
+          "answer_format_hint": "Include + C, e.g. 2x^3 + 2x^2 - 3x + C",
+          "hints": [
+            "Integrate each term using the reverse power rule.",
+            "Remember + C."
+          ],
+          "solution_latex": "\\int (6x^2 + 4x - 3)\\,dx = 2x^3 + 2x^2 - 3x + C.",
+          "marks": 3
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Evaluate } \\int_{0}^{2} (3x^2 + 2x)\\,dx.",
+          "correct_expr": "12",
+          "answer_format_hint": "Enter a number",
+          "hints": [
+            "Antiderivative is F(x) = x^3 + x^2.",
+            "Compute F(2) - F(0)."
+          ],
+          "solution_latex": "\\Big[x^3 + x^2\\Big]_{0}^{2} = 12.",
+          "marks": 3
+        },
+        {
+          "difficulty": "Challenge",
+          "question_type": "symbolic",
+          "prompt_latex": "\\text{Use the chain rule to differentiate } y = (3x + 2)^4.",
+          "correct_expr": "12*(3*x + 2)**3",
+          "answer_format_hint": "Enter an expression in x (factored or expanded)",
+          "hints": [
+            "Let u = 3x + 2 so y = u^4.",
+            "dy/dx = 4(3x + 2)^3 * 3."
+          ],
+          "solution_latex": "\\frac{dy}{dx} = 12(3x + 2)^3.",
+          "marks": 3
+        }
+      ]
+    },
+    {
+      "code": "PURE-NUM",
+      "strand": "Pure Mathematics",
+      "year_level": "Year 13",
+      "title": "Numerical Methods",
+      "description": "Locating roots by change of sign, fixed-point iteration, Newton-Raphson method, and numerical integration via the trapezium rule.",
+      "examples": [
+        {
+          "title": "One Step of the Newton-Raphson Method",
+          "problem_latex": "\\text{Apply one iteration of Newton-Raphson to } f(x) = x^3 - 2x - 5 = 0 \\text{ starting from } x_0 = 2.",
+          "steps": [
+            {
+              "heading": "Step 1: Differentiate f(x)",
+              "latex": "f'(x) = 3x^2 - 2"
+            },
+            {
+              "heading": "Step 2: Evaluate f(2) and f'(2)",
+              "latex": "f(2) = 8 - 4 - 5 = -1, \\quad f'(2) = 3(4) - 2 = 10"
+            },
+            {
+              "heading": "Step 3: Apply x₁ = x₀ - f(x₀)/f'(x₀)",
+              "latex": "x_1 = 2 - \\frac{-1}{10} = 2.1"
+            }
+          ],
+          "exam_tip": "Newton-Raphson fails if your starting point x₀ is at or very close to a stationary point where f'(x₀) = 0.",
+          "visualizer": "numerical"
+        }
+      ],
+      "questions": [
+        {
+          "difficulty": "Easy",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Using } x_{n+1} = \\sqrt{x_n + 2} \\text{ with } x_0 = 2, \\text{ find } x_1.",
+          "correct_expr": "2",
+          "answer_format_hint": "Enter a number",
+          "hints": [
+            "Substitute x_0 = 2 into sqrt(x_0 + 2).",
+            "sqrt(4) = 2."
+          ],
+          "solution_latex": "x_1 = \\sqrt{2 + 2} = 2.",
+          "marks": 1
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Apply one step of Newton-Raphson to } f(x) = x^2 - 5 \\text{ starting at } x_0 = 2. \\text{ Find } x_1.",
+          "correct_expr": "2.25",
+          "answer_format_hint": "Enter decimal (2.25) or fraction (9/4)",
+          "hints": [
+            "f'(x) = 2x, so f(2) = -1 and f'(2) = 4.",
+            "x_1 = 2 - (-1)/4."
+          ],
+          "solution_latex": "x_1 = 2 - \\frac{2^2 - 5}{2(2)} = 2 + \\frac{1}{4} = 2.25.",
+          "marks": 3
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Use the trapezium rule with 2 strips (h = 1) to estimate } \\int_{0}^{2} x^2\\,dx.",
+          "correct_expr": "3",
+          "answer_format_hint": "Enter a number",
+          "hints": [
+            "Ordinates at x = 0, 1, 2 are y = 0, 1, 4.",
+            "Area ≈ (h/2)[y0 + 2y1 + y2] = 0.5 * (0 + 2(1) + 4)."
+          ],
+          "solution_latex": "\\text{Area} \\approx \\frac{1}{2}(0 + 2(1) + 4) = 3.",
+          "marks": 3
+        }
+      ]
+    },
+    {
+      "code": "PURE-VEC",
+      "strand": "Pure Mathematics",
+      "year_level": "Year 12 / 13",
+      "title": "Vectors (2D & 3D)",
+      "description": "Component and i, j, k notation, magnitude, direction angles, unit vectors, 3D distance between points, and geometric proofs.",
+      "examples": [
+        {
+          "title": "3D Vector Magnitude & Distance Between Points",
+          "problem_latex": "\\text{Find the distance between } A(1, 2, -1) \\text{ and } B(3, 5, 5).",
+          "steps": [
+            {
+              "heading": "Step 1: Find displacement vector AB = b - a",
+              "latex": "\\overrightarrow{AB} = \\begin{pmatrix} 3 - 1 \\\\ 5 - 2 \\\\ 5 - (-1) \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 3 \\\\ 6 \\end{pmatrix}"
+            },
+            {
+              "heading": "Step 2: Compute the 3D magnitude |AB|",
+              "latex": "|\\overrightarrow{AB}| = \\sqrt{2^2 + 3^2 + 6^2} = \\sqrt{4 + 9 + 36} = \\sqrt{49} = 7"
+            }
+          ],
+          "exam_tip": "Two vectors are parallel if and only if one is a scalar multiple of the other (a = λb).",
+          "visualizer": "vectors"
+        }
+      ],
+      "questions": [
+        {
+          "difficulty": "Easy",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Find the magnitude of the 2D vector } \\mathbf{v} = 5\\mathbf{i} - 12\\mathbf{j}.",
+          "correct_expr": "13",
+          "answer_format_hint": "Enter a positive number",
+          "hints": [
+            "Use |v| = sqrt(5^2 + (-12)^2).",
+            "sqrt(25 + 144) = sqrt(169)."
+          ],
+          "solution_latex": "|\\mathbf{v}| = \\sqrt{5^2 + (-12)^2} = \\sqrt{169} = 13.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Find the magnitude of the 3D vector } \\mathbf{a} = 2\\mathbf{i} - 3\\mathbf{j} + 6\\mathbf{k}.",
+          "correct_expr": "7",
+          "answer_format_hint": "Enter a number",
+          "hints": [
+            "Use |a| = sqrt(2^2 + (-3)^2 + 6^2).",
+            "4 + 9 + 36 = 49."
+          ],
+          "solution_latex": "|\\mathbf{a}| = \\sqrt{4 + 9 + 36} = 7.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Vectors } \\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix} \\text{ and } \\begin{pmatrix} 9 \\\\ k \\end{pmatrix} \\text{ are parallel. Find } k.",
+          "correct_expr": "-6",
+          "answer_format_hint": "Enter an integer",
+          "hints": [
+            "Parallel vectors satisfy (9, k) = λ(3, -2).",
+            "Here λ = 9 / 3 = 3, so k = 3 * (-2)."
+          ],
+          "solution_latex": "\\lambda = 3 \\implies k = 3(-2) = -6.",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "code": "STAT-DATA",
+      "strand": "Statistics",
+      "year_level": "Year 12 / 13",
+      "title": "Statistical Sampling, Data & Correlation",
+      "description": "Sampling techniques, mean, variance & standard deviation, linear coding, outliers, regression lines, and PMCC correlation.",
+      "examples": [
+        {
+          "title": "Effect of Linear Coding on Mean & Standard Deviation",
+          "problem_latex": "\\text{A dataset } x \\text{ is coded using } y = \\frac{x - 50}{5}. \\text{ Given } \\bar{y} = 4 \\text{ and } \\sigma_y = 2.4, \\text{ find } \\bar{x} \\text{ and } \\sigma_x.",
+          "steps": [
+            {
+              "heading": "Step 1: Reverse the full linear transformation for the mean",
+              "latex": "\\bar{x} = 5\\bar{y} + 50 = 5(4) + 50 = 70"
+            },
+            {
+              "heading": "Step 2: Reverse ONLY scaling (not addition/subtraction) for standard deviation",
+              "latex": "\\sigma_x = 5\\sigma_y = 5(2.4) = 12"
+            }
+          ],
+          "exam_tip": "Adding or subtracting a constant shifts the mean, but NEVER changes the standard deviation or variance!",
+          "visualizer": "correlation"
+        }
+      ],
+      "questions": [
+        {
+          "difficulty": "Easy",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Data } x \\text{ is coded by } y = x - 100. \\text{ If } \\sigma_y = 4.5, \\text{ state } \\sigma_x.",
+          "correct_expr": "4.5",
+          "answer_format_hint": "Enter a decimal",
+          "hints": [
+            "Subtracting a constant shifts all values equally without changing spread.",
+            "So σ_x = σ_y."
+          ],
+          "solution_latex": "\\text{Translation does not affect spread} \\implies \\sigma_x = 4.5.",
+          "marks": 1
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Given } Q_1 = 20 \\text{ and } Q_3 = 32, \\text{ an outlier is defined as above } Q_3 + 1.5(Q_3 - Q_1). \\text{ Find this upper boundary.}",
+          "correct_expr": "50",
+          "answer_format_hint": "Enter a number",
+          "hints": [
+            "First find IQR = Q3 - Q1 = 32 - 20 = 12.",
+            "Compute 32 + 1.5 * 12."
+          ],
+          "solution_latex": "\\text{IQR} = 12 \\implies Q_3 + 1.5(12) = 32 + 18 = 50.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "mcq",
+          "prompt_latex": "\\text{Which value of Pearson's Product Moment Correlation Coefficient (PMCC) } r \\text{ indicates the strongest negative linear correlation?}",
+          "correct_expr": "-0.94",
+          "choices": ["0.98", "-0.94", "-0.25", "-1.20"],
+          "answer_format_hint": "Choose the strongest valid negative correlation",
+          "hints": [
+            "Remember PMCC always lies in -1 ≤ r ≤ 1, so -1.20 is impossible!",
+            "Strongest negative means closest to -1."
+          ],
+          "solution_latex": "-1 \\le r \\le 1, \\text{ so } r = -0.94 \\text{ is the strongest valid negative correlation.}",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "code": "STAT-DIST",
+      "strand": "Statistics",
+      "year_level": "Year 12 / 13",
+      "title": "Probability, Binomial & Normal Distributions",
+      "description": "Conditional probability, Venn & tree diagrams, Binomial B(n, p), Normal N(μ, σ²), z-scores, and normal approximations.",
+      "examples": [
+        {
+          "title": "Standardizing a Normal Distribution",
+          "problem_latex": "\\text{Given } X \\sim N(50, 4^2), \\text{ find } P(X > 56) \\text{ to 3 significant figures.}",
+          "steps": [
+            {
+              "heading": "Step 1: State mean μ and standard deviation σ",
+              "latex": "\\mu = 50, \\quad \\sigma = 4"
+            },
+            {
+              "heading": "Step 2: Convert X = 56 to a z-score",
+              "latex": "Z = \\frac{56 - 50}{4} = 1.5"
+            },
+            {
+              "heading": "Step 3: Use the Standard Normal CDF",
+              "latex": "P(X > 56) = 1 - \\Phi(1.5) = 1 - 0.93319 = 0.0668 \\text{ (3 s.f.)}"
+            }
+          ],
+          "exam_tip": "Always check whether the second parameter in N(μ, σ²) is given as σ² (e.g. 16) or as 4².",
+          "visualizer": "normal"
+        }
+      ],
+      "questions": [
+        {
+          "difficulty": "Easy",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{For } X \\sim B(10, 0.3), \\text{ find the expected value } E(X).",
+          "correct_expr": "3",
+          "answer_format_hint": "Enter a number",
+          "hints": [
+            "For X ~ B(n, p), E(X) = np.",
+            "Multiply 10 by 0.3."
+          ],
+          "solution_latex": "E(X) = np = 10 \\times 0.3 = 3.",
+          "marks": 1
+        },
+        {
+          "difficulty": "Easy",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Given } X \\sim N(60, 25), \\text{ find the z-score when } X = 70.",
+          "correct_expr": "2",
+          "answer_format_hint": "Enter a number",
+          "hints": [
+            "Variance is 25, so σ = sqrt(25) = 5.",
+            "Compute (70 - 60) / 5."
+          ],
+          "solution_latex": "\\sigma = 5 \\implies z = \\frac{70 - 60}{5} = 2.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{For } X \\sim B(4, 0.5), \\text{ find } P(X = 2) \\text{ as a decimal or exact fraction.}",
+          "correct_expr": "3/8",
+          "answer_format_hint": "Enter 3/8 or 0.375",
+          "hints": [
+            "Use P(X = r) = C(n, r) * p^r * (1 - p)^(n - r).",
+            "C(4, 2) = 6, (0.5)^4 = 1/16."
+          ],
+          "solution_latex": "P(X = 2) = 6 \\times \\frac{1}{16} = \\frac{3}{8} = 0.375.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Given } P(A) = 0.5, \\; P(A \\cap B) = 0.2, \\text{ find the conditional probability } P(B \\mid A).",
+          "correct_expr": "0.4",
+          "answer_format_hint": "Enter 0.4 or 2/5",
+          "hints": [
+            "Use P(B | A) = P(A ∩ B) / P(A).",
+            "Compute 0.2 / 0.5."
+          ],
+          "solution_latex": "P(B \\mid A) = \\frac{0.2}{0.5} = 0.4.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{For } X \\sim N(100, 15^2), \\text{ find } P(X < 115) \\text{ to 3 significant figures.}",
+          "correct_expr": "0.841",
+          "answer_format_hint": "Enter decimal to 3 s.f. (e.g. 0.841)",
+          "hints": [
+            "Standardize: z = (115 - 100) / 15 = 1.",
+            "Phi(1) ≈ 0.8413."
+          ],
+          "solution_latex": "P(X < 115) = \\Phi(1) \\approx 0.841 \\text{ (3 s.f.)}.",
+          "marks": 3
+        }
+      ]
+    },
+    {
+      "code": "STAT-HYP",
+      "strand": "Statistics",
+      "year_level": "Year 12 / 13",
+      "title": "Statistical Hypothesis Testing",
+      "description": "Null & alternative hypotheses, 1-tailed & 2-tailed tests, significance levels, critical regions, Binomial, Normal mean, and PMCC tests.",
+      "examples": [
+        {
+          "title": "Normal Hypothesis Test for Sample Mean",
+          "problem_latex": "\\text{Lengths follow } X \\sim N(\\mu, 12^2). \\text{ A sample of } n = 16 \\text{ gives } \\bar{x} = 56. \\text{ Test } H_0: \\mu = 50 \\text{ vs } H_1: \\mu > 50 \\text{ at } 5\\%.",
+          "steps": [
+            {
+              "heading": "Step 1: Distribution of the sample mean under H₀",
+              "latex": "\\bar{X} \\sim N\\left(50, \\frac{12^2}{16}\\right) = N(50, 3^2)"
+            },
+            {
+              "heading": "Step 2: Compute the test statistic z",
+              "latex": "z = \\frac{56 - 50}{3} = 2.00"
+            },
+            {
+              "heading": "Step 3: Compare with 5% one-tailed critical value (z = 1.645)",
+              "latex": "2.00 > 1.645 \\implies \\text{Reject } H_0. \\text{ Significant evidence that } \\mu > 50."
+            }
+          ],
+          "exam_tip": "Never forget to divide the variance by n for the sample mean distribution (standard error = σ/√n), and always state your conclusion in context!",
+          "visualizer": "hypothesis"
+        }
+      ],
+      "questions": [
+        {
+          "difficulty": "Easy",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Given } X \\sim N(40, 20^2) \\text{ and sample size } n = 25, \\text{ find the standard error } \\sigma / \\sqrt{n} \\text{ of } \\bar{X}.",
+          "correct_expr": "4",
+          "answer_format_hint": "Enter a number",
+          "hints": [
+            "Standard error of the mean is σ / √n.",
+            "Compute 20 / sqrt(25) = 20 / 5."
+          ],
+          "solution_latex": "\\text{SE} = \\frac{20}{\\sqrt{25}} = \\frac{20}{5} = 4.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{Under } H_0, \\; \\bar{X} \\sim N(80, 2^2). \\text{ If observed } \\bar{x} = 85, \\text{ find the } z\\text{-test statistic.}",
+          "correct_expr": "2.5",
+          "answer_format_hint": "Enter a decimal",
+          "hints": [
+            "Use z = (x_bar - μ) / (σ / √n).",
+            "Here σ/√n = 2, so z = (85 - 80) / 2."
+          ],
+          "solution_latex": "z = \\frac{85 - 80}{2} = 2.5.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "mcq",
+          "prompt_latex": "\\text{In a two-tailed hypothesis test at the 5\\% significance level, what probability lies in EACH tail?}",
+          "correct_expr": "2.5%",
+          "choices": ["5%", "2.5%", "1%", "10%"],
+          "answer_format_hint": "Choose the probability per tail",
+          "hints": [
+            "A two-tailed test splits the significance level α equally between the upper and lower tails.",
+            "5% / 2 = 2.5%."
+          ],
+          "solution_latex": "\\frac{5\\%}{2} = 2.5\\% \\text{ in each tail.}",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "code": "MECH-KINE",
+      "strand": "Mechanics",
+      "year_level": "Year 12 / 13",
+      "title": "Kinematics, SUVAT & Projectiles",
+      "description": "Constant acceleration (SUVAT), velocity-time graphs, variable acceleration via calculus, and 2D projectile motion under gravity.",
+      "examples": [
+        {
+          "title": "Constant Acceleration Using SUVAT",
+          "problem_latex": "\\text{A particle accelerates uniformly from } u = 4\\,\\text{m s}^{-1} \\text{ at } a = 3\\,\\text{m s}^{-2} \\text{ for } t = 6\\,\\text{s}. \\text{ Find } v \\text{ and } s.",
+          "steps": [
+            {
+              "heading": "Step 1: Use v = u + at",
+              "latex": "v = 4 + (3)(6) = 22\\,\\text{m s}^{-1}"
+            },
+            {
+              "heading": "Step 2: Use s = ut + ½at²",
+              "latex": "s = (4)(6) + \\frac{1}{2}(3)(6^2) = 24 + 54 = 78\\,\\text{m}"
+            }
+          ],
+          "exam_tip": "SUVAT only applies when acceleration is CONSTANT! If a(t) depends on time t, you must differentiate/integrate instead.",
+          "visualizer": "kinematics"
+        }
+      ],
+      "questions": [
+        {
+          "difficulty": "Easy",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{A car starts from rest and accelerates uniformly at } 2.5\\,\\text{m s}^{-2} \\text{ for } 8\\,\\text{s}. \\text{ Find its final speed in m s}^{-1}.",
+          "correct_expr": "20",
+          "answer_format_hint": "Enter number only",
+          "hints": ["Starts from rest means u = 0.", "Use v = u + at."],
+          "solution_latex": "v = 0 + 2.5 \\times 8 = 20\\,\\text{m s}^{-1}.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Easy",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{A cyclist moves with } u = 6\\,\\text{m s}^{-1}, \\; a = 2\\,\\text{m s}^{-2} \\text{ for } t = 5\\,\\text{s}. \\text{ Find distance travelled in m.}",
+          "correct_expr": "55",
+          "answer_format_hint": "Enter number only",
+          "hints": ["Use s = ut + 0.5*a*t^2.", "s = 6(5) + 0.5(2)(25)."],
+          "solution_latex": "s = 30 + 25 = 55\\,\\text{m}.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{A train decelerates from } 30\\,\\text{m s}^{-1} \\text{ to rest over } 225\\,\\text{m}. \\text{ Find acceleration } a \\text{ (include negative sign).}",
+          "correct_expr": "-2",
+          "answer_format_hint": "Enter a signed number",
+          "hints": ["Use v^2 = u^2 + 2as with v = 0, u = 30, s = 225."],
+          "solution_latex": "0 = 900 + 450a \\implies a = -2\\,\\text{m s}^{-2}.",
+          "marks": 3
+        },
+        {
+          "difficulty": "Challenge",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{A particle has velocity } v(t) = 3t^2 - 4t + 2\\,\\text{m s}^{-1}. \\text{ Find its acceleration at } t = 3\\,\\text{s}.",
+          "correct_expr": "14",
+          "answer_format_hint": "Enter number only",
+          "hints": [
+            "Acceleration is a(t) = dv/dt = 6t - 4.",
+            "Substitute t = 3."
+          ],
+          "solution_latex": "a(t) = \\frac{dv}{dt} = 6t - 4 \\implies a(3) = 18 - 4 = 14\\,\\text{m s}^{-2}.",
+          "marks": 3
+        }
+      ]
+    },
+    {
+      "code": "MECH-FORCE",
+      "strand": "Mechanics",
+      "year_level": "Year 12 / 13",
+      "title": "Forces, Newton's Laws & Friction",
+      "description": "Resolving forces into components, Newton's laws (F = ma), inclined planes, connected particles & pulleys, and friction F ≤ μR.",
+      "examples": [
+        {
+          "title": "Block Sliding Down a Rough Inclined Plane",
+          "problem_latex": "\\text{A } 5\\,\\text{kg block slides down a rough plane inclined at } 30^\\circ \\text{ with } \\mu = 0.2. \\text{ Find acceleration } a \\text{ (}g = 9.8\\text{)}.",
+          "steps": [
+            {
+              "heading": "Step 1: Resolve perpendicular to the plane to find normal reaction R",
+              "latex": "R = mg\\cos 30^\\circ = 5(9.8)\\cos 30^\\circ \\approx 42.44\\,\\text{N}"
+            },
+            {
+              "heading": "Step 2: Find limiting friction F_max = μR",
+              "latex": "F_{\\max} = 0.2 \\times 42.44 \\approx 8.49\\,\\text{N}"
+            },
+            {
+              "heading": "Step 3: Apply F = ma parallel to the plane",
+              "latex": "mg\\sin 30^\\circ - F_{\\max} = ma \\implies 24.5 - 8.49 = 5a \\implies a \\approx 3.20\\,\\text{m s}^{-2}"
+            }
+          ],
+          "exam_tip": "Always draw a clear force diagram first, and resolve BOTH parallel and perpendicular to the slope.",
+          "visualizer": "forces"
+        }
+      ],
+      "questions": [
+        {
+          "difficulty": "Easy",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{A resultant force of } 24\\,\\text{N acts on a } 6\\,\\text{kg mass. Find its acceleration in m s}^{-2}.",
+          "correct_expr": "4",
+          "answer_format_hint": "Enter number only",
+          "hints": ["Use Newton's Second Law: F = ma.", "a = 24 / 6."],
+          "solution_latex": "a = \\frac{F}{m} = \\frac{24}{6} = 4\\,\\text{m s}^{-2}.",
+          "marks": 1
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{A } 10\\,\\text{kg box rests on a rough horizontal floor with } \\mu = 0.3. \\text{ Taking } g = 9.8, \\text{ find the maximum friction force in N.}",
+          "correct_expr": "29.4",
+          "answer_format_hint": "Enter a decimal",
+          "hints": [
+            "On a horizontal floor with no vertical pull, R = mg = 10 * 9.8 = 98 N.",
+            "F_max = μR = 0.3 * 98."
+          ],
+          "solution_latex": "R = 98\\,\\text{N} \\implies F_{\\max} = 0.3 \\times 98 = 29.4\\,\\text{N}.",
+          "marks": 2
+        },
+        {
+          "difficulty": "Challenge",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{A } 4\\,\\text{kg block slides down a smooth plane inclined at } 30^\\circ. \\text{ Taking } g = 9.8, \\text{ find its acceleration in m s}^{-2}.",
+          "correct_expr": "4.9",
+          "answer_format_hint": "Enter a decimal",
+          "hints": [
+            "Smooth plane means friction = 0.",
+            "Parallel to slope: mg sin(30°) = ma, so a = g sin(30°)."
+          ],
+          "solution_latex": "a = g\\sin 30^\\circ = 9.8 \\times 0.5 = 4.9\\,\\text{m s}^{-2}.",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "code": "MECH-MOM",
+      "strand": "Mechanics",
+      "year_level": "Year 13",
+      "title": "Moments & Static Equilibrium",
+      "description": "Moment = force × perpendicular distance, uniform & non-uniform beams, supports & tilting, and rigid bodies in equilibrium.",
+      "examples": [
+        {
+          "title": "Uniform Beam on Two Supports",
+          "problem_latex": "\\text{A uniform beam } AB \\text{ of length } 6\\,\\text{m and weight } 120\\,\\text{N rests horizontally on supports at } A \\text{ and } B. \\text{ A } 60\\,\\text{N load sits } 2\\,\\text{m from } A. \\text{ Find } R_B.",
+          "steps": [
+            {
+              "heading": "Step 1: Take moments about A (eliminates R_A)",
+              "latex": "\\text{Clockwise moments} = 120(3) + 60(2) = 360 + 120 = 480\\,\\text{N m}"
+            },
+            {
+              "heading": "Step 2: Equate clockwise and anticlockwise moments",
+              "latex": "6 R_B = 480 \\implies R_B = 80\\,\\text{N}"
+            },
+            {
+              "heading": "Step 3: Resolve vertically to check R_A",
+              "latex": "R_A + R_B = 180 \\implies R_A = 100\\,\\text{N}"
+            }
+          ],
+          "exam_tip": "Take moments about the point where an unknown reaction force acts—this eliminates that unknown immediately! When a beam is on the point of tilting about B, R_A = 0.",
+          "visualizer": "moments"
+        }
+      ],
+      "questions": [
+        {
+          "difficulty": "Easy",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{A force of } 15\\,\\text{N acts perpendicularly at a distance of } 2.4\\,\\text{m from a pivot. Find the magnitude of the moment in N m.}",
+          "correct_expr": "36",
+          "answer_format_hint": "Enter number only",
+          "hints": ["Moment = Force × perpendicular distance.", "15 × 2.4."],
+          "solution_latex": "\\text{Moment} = 15 \\times 2.4 = 36\\,\\text{N m}.",
+          "marks": 1
+        },
+        {
+          "difficulty": "Exam-style",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{A uniform } 4\\,\\text{m beam of weight } 100\\,\\text{N rests on supports at its ends } A \\text{ and } B. \\text{ A } 40\\,\\text{N weight is placed } 1\\,\\text{m from } A. \\text{ Find } R_B \\text{ in N.}",
+          "correct_expr": "60",
+          "answer_format_hint": "Enter number only",
+          "hints": [
+            "Take moments about A: clockwise = 100(2) + 40(1) = 240 N m.",
+            "Anticlockwise = 4 * R_B, so 4 R_B = 240."
+          ],
+          "solution_latex": "4 R_B = 100(2) + 40(1) = 240 \\implies R_B = 60\\,\\text{N}.",
+          "marks": 3
+        },
+        {
+          "difficulty": "Challenge",
+          "question_type": "numeric",
+          "prompt_latex": "\\text{A force of } 20\\,\\text{N acts at } 30^\\circ \\text{ to a rod at a distance of } 3\\,\\text{m from the pivot. Find the moment about the pivot in N m.}",
+          "correct_expr": "30",
+          "answer_format_hint": "Enter number only",
+          "hints": [
+            "Use Moment = F d sin(θ).",
+            "20 * 3 * sin(30°) = 60 * 0.5."
+          ],
+          "solution_latex": "\\text{Moment} = 20 \\times 3 \\times \\sin 30^\\circ = 30\\,\\text{N m}.",
+          "marks": 2
+        }
+      ]
+    }
+  ]
+}
