@@ -16,18 +16,43 @@ st.set_page_config(page_title="Online Practice | A-Level Maths", page_icon="✏�
 user = render_sidebar_account()
 
 st.title("✏️ Online Practice")
-st.caption("Practice exam-style and randomly generated A-Level problems with instant SymPy verification.")
+st.caption("Practice curated exam-style A/A* questions and infinite SymPy-verified variants with live LaTeX preview & hints.")
 
 with get_session() as session:
     all_topics = session.query(Topic).order_by(Topic.id).all()
+    all_q_rows = session.query(Question.topic_id, Question.difficulty).all()
+    user_attempts = session.query(Attempt.topic_id, Attempt.is_correct).filter(Attempt.user_id == user["id"]).all()
 
-c_strand, c_top, c_diff, c_mode = st.columns([1.2, 2, 1, 1.3])
+q_count_by_topic: dict[int, int] = {}
+diff_counts_all = {"Easy": 0, "Exam-style": 0, "Challenge": 0}
+for tid, diff_val in all_q_rows:
+    q_count_by_topic[tid] = q_count_by_topic.get(tid, 0) + 1
+    if diff_val in diff_counts_all:
+        diff_counts_all[diff_val] += 1
+
+k1, k2, k3, k4 = st.columns(4)
+k1.metric("Curated Question Bank", len(all_q_rows))
+k2.metric("Easy / Core", diff_counts_all["Easy"])
+k3.metric("Exam-style (Grade A)", diff_counts_all["Exam-style"])
+k4.metric("Challenge (Grade A*)", diff_counts_all["Challenge"])
+
+st.divider()
+
+c_strand, c_top, c_diff, c_mode = st.columns([1.15, 2.2, 1.0, 1.35])
 strand_filter = c_strand.selectbox("Strand", ["All Strands", "Pure Mathematics", "Statistics", "Mechanics"])
 topics = all_topics if strand_filter == "All Strands" else [t for t in all_topics if t.strand == strand_filter]
-topic_options = {f"{t.title} ({t.year_level})": t for t in topics}
+topic_options = {
+    f"{t.title} ({t.year_level}) · {q_count_by_topic.get(t.id, 0)} Qs": t
+    for t in topics
+}
 selected_topic = topic_options[c_top.selectbox("Topic", list(topic_options.keys()))]
 difficulty = c_diff.selectbox("Difficulty", ["All", "Easy", "Exam-style", "Challenge"])
 mode = c_mode.radio("Question Source", ["Curated Bank", "Infinite Generator"], horizontal=True)
+
+topic_attempts = [ok for tid, ok in user_attempts if tid == selected_topic.id]
+if topic_attempts:
+    acc = round(100.0 * sum(1 for ok in topic_attempts if ok) / len(topic_attempts), 1)
+    st.caption(f"Your progress in **{selected_topic.title}**: {len(topic_attempts)} attempts · {acc}% accuracy")
 
 
 def _reset_question_state(key_prefix: str) -> None:
@@ -35,6 +60,10 @@ def _reset_question_state(key_prefix: str) -> None:
     st.session_state[f"{key_prefix}_show_sol"] = False
     st.session_state[f"{key_prefix}_start_ts"] = time.time()
     st.session_state[f"{key_prefix}_result"] = None
+
+
+def _nav_q(key: str, delta: int, max_idx: int) -> None:
+    st.session_state[key] = max(0, min(max_idx, st.session_state.get(key, 0) + delta))
 
 
 # Build active question dict
@@ -56,19 +85,35 @@ if mode == "Curated Bank":
     if idx_key not in st.session_state or st.session_state[idx_key] >= len(questions):
         st.session_state[idx_key] = 0
 
-    nav1, nav2, nav3 = st.columns([1, 2, 1])
-    if nav1.button("← Previous", disabled=st.session_state[idx_key] == 0, use_container_width=True):
-        st.session_state[idx_key] -= 1
-        st.rerun()
-    nav2.markdown(
-        f"<div style='text-align:center; padding-top:6px;'>Question <b>{st.session_state[idx_key] + 1}</b> of <b>{len(questions)}</b></div>",
-        unsafe_allow_html=True,
+    nav1, nav2, nav3 = st.columns([0.9, 3.6, 0.9])
+    nav1.button(
+        "← Previous",
+        disabled=st.session_state[idx_key] <= 0,
+        use_container_width=True,
+        on_click=_nav_q,
+        args=(idx_key, -1, len(questions) - 1),
     )
-    if nav3.button("Next →", disabled=st.session_state[idx_key] >= len(questions) - 1, use_container_width=True):
-        st.session_state[idx_key] += 1
-        st.rerun()
 
-    q_obj = questions[st.session_state[idx_key]]
+    def _fmt_q(pos: int) -> str:
+        item = questions[pos]
+        return f"Question {pos + 1} of {len(questions)} [{item.difficulty} · {item.marks} marks · {item.question_type}]"
+
+    sel_q_pos = nav2.selectbox(
+        "Jump to Question",
+        range(len(questions)),
+        format_func=_fmt_q,
+        key=idx_key,
+        label_visibility="collapsed",
+    )
+    nav3.button(
+        "Next →",
+        disabled=st.session_state[idx_key] >= len(questions) - 1,
+        use_container_width=True,
+        on_click=_nav_q,
+        args=(idx_key, 1, len(questions) - 1),
+    )
+
+    q_obj = questions[sel_q_pos]
     active_q = {
         "id": q_obj.id,
         "topic_id": selected_topic.id,
@@ -100,8 +145,9 @@ if f"{q_key_prefix}_start_ts" not in st.session_state:
 
 # Render Question Card
 with st.container(border=True):
-    header_l, header_r = st.columns([3, 1])
+    header_l, header_m, header_r = st.columns([2.6, 1.1, 1.1])
     header_l.markdown(f"**{selected_topic.title}** · `{active_q['difficulty']}` · `{active_q['marks']} marks`")
+    header_m.page_link("pages/1_Examples.py", label="📖 Worked Examples", use_container_width=True)
     if header_r.button("🤖 Ask AI Tutor", key=f"tutor_{q_key_prefix}", use_container_width=True):
         st.session_state["tutor_context"] = {
             "topic_id": selected_topic.id,

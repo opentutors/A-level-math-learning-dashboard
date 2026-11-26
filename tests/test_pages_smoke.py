@@ -40,14 +40,37 @@ def test_all_python_files_compile():
 def test_all_curated_syllabus_questions_self_grade():
     syllabus = load_syllabus_json()
     assert len(syllabus["topics"]) == 15
+    valid_visualizers = {
+        "proof", "quadratic", "circle", "series", "trig", "explog",
+        "calculus", "numerical", "vectors", "correlation", "normal",
+        "hypothesis", "kinematics", "forces", "moments",
+    }
+    valid_levels = {"Core (Grade B–A)", "Exam-Standard (Grade A)", "A* Challenge"}
     total_questions = 0
+    total_examples = 0
     for topic in syllabus["topics"]:
-        assert topic["examples"], f"Missing examples for {topic['code']}"
+        examples = topic.get("examples", [])
+        assert len(examples) >= 10, f"Expected >= 10 examples for {topic['code']}, found {len(examples)}"
+        assert len(topic.get("questions", [])) >= 12, f"Expected >= 12 questions for {topic['code']}"
+        for ex in examples:
+            total_examples += 1
+            assert ex.get("title", "").strip(), f"Empty example title in {topic['code']}"
+            assert ex.get("level") in valid_levels, f"Invalid level {ex.get('level')} in {topic['code']}"
+            assert ex.get("subtopic", "").strip(), f"Missing subtopic in {topic['code']}: {ex.get('title')}"
+            assert isinstance(ex.get("marks"), int) and ex["marks"] >= 2
+            assert ex.get("problem_latex", "").strip()
+            assert len(ex.get("steps", [])) >= 2, f"Too few steps in {topic['code']}: {ex.get('title')}"
+            for stp in ex["steps"]:
+                assert stp.get("heading", "").strip() and stp.get("latex", "").strip()
+            assert ex.get("exam_tip", "").strip()
+            assert ex.get("common_pitfall", "").strip()
+            assert ex.get("visualizer") in valid_visualizers, f"Unknown visualizer in {topic['code']}"
         for q in topic["questions"]:
             total_questions += 1
             res = grade_answer(q["correct_expr"], q["correct_expr"], q["question_type"])
             assert res.is_correct is True, f"Self-grade failed for {topic['code']}: {q['prompt_latex']}"
-    assert total_questions >= 50
+    assert total_examples >= 150
+    assert total_questions >= 180
 
 
 def test_idempotent_db_sync(tmp_path):
@@ -60,7 +83,7 @@ def test_idempotent_db_sync(tmp_path):
     with get_session(db_url) as session:
         q_count_second = session.query(Question).count()
     assert q_count_first == q_count_second
-    assert q_count_first >= 50
+    assert q_count_first >= 180
 
 
 def test_password_hashing_roundtrip():

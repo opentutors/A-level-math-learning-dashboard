@@ -139,10 +139,21 @@ def retrieve_syllabus_context(topic_title: str | None, user_message: str) -> str
         f"Topic Syllabus Reference: {matched_topic['title']} ({matched_topic['strand']}, {matched_topic['year_level']})",
         f"Scope: {matched_topic['description']}",
     ]
-    for ex in matched_topic.get("examples", [])[:1]:
-        lines.append(f"Reference Example ({ex['title']}): {ex['problem_latex']}")
+    topic_examples = matched_topic.get("examples", [])
+    msg_tokens = {w for w in user_message.lower().split() if len(w) > 2}
+
+    def _ex_relevance(ex: dict[str, Any]) -> int:
+        hay = f"{ex.get('title', '')} {ex.get('subtopic', '')} {ex.get('exam_tip', '')}".lower()
+        return sum(1 for tok in msg_tokens if tok in hay)
+
+    ranked_examples = sorted(topic_examples, key=_ex_relevance, reverse=True)
+    for ex in ranked_examples[:2]:
+        lvl = f" [{ex['level']}]" if ex.get("level") else ""
+        lines.append(f"Reference Example ({ex['title']}{lvl}): {ex['problem_latex']}")
         if ex.get("exam_tip"):
             lines.append(f"Key Examiner Tip: {ex['exam_tip']}")
+        if ex.get("common_pitfall"):
+            lines.append(f"Common Pitfall: {ex['common_pitfall']}")
     return "\n".join(lines)
 
 

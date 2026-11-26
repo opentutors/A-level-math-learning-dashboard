@@ -37,17 +37,28 @@ c4.metric(
 st.divider()
 
 # Quick-Launch Navigation Cards
+total_examples = sum(len(t.get("examples", [])) for t in syllabus["topics"])
+total_questions = sum(len(t.get("questions", [])) for t in syllabus["topics"])
+total_astar = sum(
+    1
+    for t in syllabus["topics"]
+    for ex in t.get("examples", [])
+    if "A*" in ex.get("level", "")
+)
+examples_by_code = {t["code"]: t.get("examples", []) for t in syllabus["topics"]}
+questions_by_code = {t["code"]: len(t.get("questions", [])) for t in syllabus["topics"]}
+
 st.subheader("🚀 Start Learning")
 col_a, col_b, col_c, col_d, col_e = st.columns(5)
 
 with col_a:
     st.markdown("#### 📖 Examples")
-    st.write("Step-by-step LaTeX derivations & interactive Plotly graphs.")
+    st.write(f"{total_examples} step-by-step A/A* worked solutions ({total_astar} A* challenges) & 15 Plotly visualizers.")
     st.page_link("pages/1_Examples.py", label="Open Examples →", use_container_width=True)
 
 with col_b:
     st.markdown("#### ✏️ Practice")
-    st.write("SymPy-graded problems, progressive hints & infinite variants.")
+    st.write(f"{total_questions} curated SymPy-graded questions + infinite generator & progressive hints.")
     st.page_link("pages/2_Practice.py", label="Start Practice →", use_container_width=True)
 
 with col_c:
@@ -69,6 +80,10 @@ st.divider()
 
 # Syllabus & Mastery Snapshot grouped by A-Level Strand
 st.subheader("📚 Complete A-Level Syllabus Overview")
+st.caption(
+    f"{len(syllabus['topics'])} topics · {total_examples} worked exam examples ({total_astar} A* Challenges) · "
+    f"{total_questions} curated practice questions (+ infinite generator)"
+)
 with get_session() as session:
     topics = session.query(Topic).order_by(Topic.id).all()
 
@@ -82,9 +97,9 @@ status_colors = {
 
 strands = ["Pure Mathematics", "Statistics", "Mechanics"]
 strand_tabs = st.tabs([
-    f"Pure Mathematics ({sum(1 for t in topics if t.strand == 'Pure Mathematics')})",
-    f"Statistics ({sum(1 for t in topics if t.strand == 'Statistics')})",
-    f"Mechanics ({sum(1 for t in topics if t.strand == 'Mechanics')})",
+    f"Pure Mathematics ({sum(len(examples_by_code.get(t.code, [])) for t in topics if t.strand == 'Pure Mathematics')} examples · {sum(questions_by_code.get(t.code, 0) for t in topics if t.strand == 'Pure Mathematics')} Qs)",
+    f"Statistics ({sum(len(examples_by_code.get(t.code, [])) for t in topics if t.strand == 'Statistics')} examples · {sum(questions_by_code.get(t.code, 0) for t in topics if t.strand == 'Statistics')} Qs)",
+    f"Mechanics ({sum(len(examples_by_code.get(t.code, [])) for t in topics if t.strand == 'Mechanics')} examples · {sum(questions_by_code.get(t.code, 0) for t in topics if t.strand == 'Mechanics')} Qs)",
 ])
 
 for tab, strand_name in zip(strand_tabs, strands):
@@ -95,10 +110,16 @@ for tab, strand_name in zip(strand_tabs, strands):
             m = mastery_by_code.get(t.code)
             badge = status_colors.get(m.status, "⚪") if m else "⚪"
             acc_txt = f"{m.accuracy_pct}% ({m.correct}/{m.attempts})" if m and m.attempts else "No attempts yet"
+            topic_examples = examples_by_code.get(t.code, [])
+            ex_count = len(topic_examples)
+            q_count = questions_by_code.get(t.code, 0)
+            astar_n = sum(1 for ex in topic_examples if "A*" in ex.get("level", ""))
             with cols[idx % 3]:
                 with st.container(border=True):
                     st.markdown(f"**{t.title}**")
-                    st.caption(f"`{t.year_level}` · {t.description}")
+                    st.caption(
+                        f"`{t.year_level}` · 📖 {ex_count} examples ({astar_n} A*) · ✏️ {q_count} questions · {t.description}"
+                    )
                     st.markdown(f"{badge} **{m.status if m else 'Not Started'}** · {acc_txt}")
 
 # Personalized Recommendation Banner

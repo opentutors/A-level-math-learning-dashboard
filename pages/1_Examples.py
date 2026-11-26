@@ -14,60 +14,213 @@ st.set_page_config(page_title="Example Demonstrations | A-Level Maths", page_ico
 render_sidebar_account()
 
 st.title("📖 Interactive Example Demonstrations")
-st.caption("Walk through step-by-step A-Level worked solutions and explore all 15 topics visually with live sliders.")
+st.caption(
+    "Master A-Level exam technique with step-by-step A/A* worked solutions, examiner tips, "
+    "common-pitfall warnings, and live Plotly visualizers across all 15 topics."
+)
 
 syllabus = load_syllabus_json()
 all_topics = syllabus["topics"]
+total_examples_all = sum(len(t.get("examples", [])) for t in all_topics)
+total_astar_all = sum(
+    1 for t in all_topics for ex in t.get("examples", []) if "A*" in ex.get("level", "")
+)
+total_exam_all = sum(
+    1 for t in all_topics for ex in t.get("examples", []) if "Exam-Standard" in ex.get("level", "")
+)
 
-c_strand, c_topic = st.columns([1, 2])
+# Top summary bar
+k1, k2, k3, k4 = st.columns(4)
+k1.metric("Total Worked Examples", total_examples_all)
+k2.metric("A-Level Topics Covered", len(all_topics))
+k3.metric("Exam-Standard (Grade A)", total_exam_all)
+k4.metric("A* Challenge Examples", total_astar_all)
+
+st.divider()
+
+c_strand, c_topic, c_level = st.columns([1.2, 2.2, 1.3])
 strand_choice = c_strand.selectbox("Strand", ["All Strands", "Pure Mathematics", "Statistics", "Mechanics"])
 filtered_topics = (
     all_topics if strand_choice == "All Strands" else [t for t in all_topics if t["strand"] == strand_choice]
 )
-topic_map = {f"{t['title']} ({t['year_level']})": t for t in filtered_topics}
+topic_map = {
+    f"{t['title']} ({t['year_level']}) · {len(t.get('examples', []))} examples": t
+    for t in filtered_topics
+}
 selected_label = c_topic.selectbox("Choose Topic", list(topic_map.keys()))
 topic = topic_map[selected_label]
+
+all_topic_examples = topic.get("examples", [])
+available_levels = ["All Levels", "Core (Grade B–A)", "Exam-Standard (Grade A)", "A* Challenge"]
+level_choice = c_level.selectbox("Target Grade Level", available_levels)
+
+search_col, count_col = st.columns([3, 1.2])
+search_query = search_col.text_input(
+    "Search examples in this topic",
+    placeholder="Filter by keyword or subtopic (e.g. partial fractions, contradiction, ladder, continuity)...",
+    label_visibility="collapsed",
+)
+
+indexed_examples = list(enumerate(all_topic_examples))
+if level_choice != "All Levels":
+    indexed_examples = [
+        (i, ex) for i, ex in indexed_examples if ex.get("level", "Core (Grade B–A)") == level_choice
+    ]
+if search_query.strip():
+    q_low = search_query.strip().lower()
+    indexed_examples = [
+        (i, ex)
+        for i, ex in indexed_examples
+        if q_low in ex.get("title", "").lower()
+        or q_low in ex.get("subtopic", "").lower()
+        or q_low in ex.get("problem_latex", "").lower()
+        or q_low in ex.get("exam_tip", "").lower()
+    ]
+
+count_col.markdown(
+    f"<div style='padding-top: 0.45rem; text-align: right;'>Showing <b>{len(indexed_examples)}</b> of <b>{len(all_topic_examples)}</b> examples</div>",
+    unsafe_allow_html=True,
+)
 st.markdown(f"*{topic['description']}*")
 
-examples = topic.get("examples", [])
-if examples:
-    ex_titles = [e["title"] for e in examples]
-    ex_idx = st.radio(
-        "Select Worked Example",
-        range(len(ex_titles)),
-        format_func=lambda i: ex_titles[i],
-        horizontal=True,
+level_badges = {
+    "Core (Grade B–A)": "🟢 Core (Grade B–A)",
+    "Exam-Standard (Grade A)": "🔵 Exam-Standard (Grade A)",
+    "A* Challenge": "🟣 A* Challenge",
+}
+
+
+def _step_inc(key: str, max_steps: int) -> None:
+    st.session_state[key] = min(max_steps, st.session_state.get(key, 1) + 1)
+
+
+def _step_set(key: str, val: int) -> None:
+    st.session_state[key] = val
+
+
+def _nav_delta(key: str, delta: int, max_idx: int) -> None:
+    st.session_state[key] = max(0, min(max_idx, st.session_state.get(key, 0) + delta))
+
+
+active_example = None
+if indexed_examples:
+    nav_key = f"ex_nav_{topic['code']}_{level_choice}_{search_query.strip().lower()}"
+    if nav_key not in st.session_state or st.session_state[nav_key] >= len(indexed_examples):
+        st.session_state[nav_key] = 0
+
+    nav_prev, nav_sel, nav_next = st.columns([0.8, 4.4, 0.8])
+    nav_prev.button(
+        "← Prev",
+        use_container_width=True,
+        disabled=st.session_state[nav_key] <= 0,
+        on_click=_nav_delta,
+        args=(nav_key, -1, len(indexed_examples) - 1),
     )
-    example = examples[ex_idx]
+
+    def _fmt_example(pos: int) -> str:
+        _, ex = indexed_examples[pos]
+        lvl = ex.get("level", "Core (Grade B–A)")
+        tag = "A*" if "A*" in lvl else ("Grade A" if "Exam" in lvl else "Core")
+        marks_str = f" · {ex['marks']}m" if ex.get("marks") else ""
+        return f"Example {pos + 1}/{len(indexed_examples)} [{tag}{marks_str}] — {ex['title']}"
+
+    sel_pos = nav_sel.selectbox(
+        "Select Worked Example",
+        range(len(indexed_examples)),
+        format_func=_fmt_example,
+        key=nav_key,
+        label_visibility="collapsed",
+    )
+    nav_next.button(
+        "Next →",
+        use_container_width=True,
+        disabled=st.session_state[nav_key] >= len(indexed_examples) - 1,
+        on_click=_nav_delta,
+        args=(nav_key, 1, len(indexed_examples) - 1),
+    )
+
+    orig_idx, example = indexed_examples[sel_pos]
+    active_example = example
 
     with st.container(border=True):
+        lvl = example.get("level", "Core (Grade B–A)")
+        badge = level_badges.get(lvl, lvl)
+        subtopic = example.get("subtopic", topic["title"])
+        marks = example.get("marks")
+        meta_parts = [badge, f"**Subtopic:** {subtopic}"]
+        if marks:
+            meta_parts.append(f"📝 **{marks} marks**")
+        st.caption(" · ".join(meta_parts))
         st.markdown(f"### {example['title']}")
         st.latex(example["problem_latex"])
 
-        step_key = f"ex_step_{topic['code']}_{ex_idx}"
+        if example.get("key_formula"):
+            with st.expander("🔑 Key Formula / Method Reminder (try before revealing steps)", expanded=False):
+                st.latex(example["key_formula"])
+
+        step_key = f"ex_step_{topic['code']}_{orig_idx}"
+        total_steps = len(example["steps"])
         if step_key not in st.session_state:
             st.session_state[step_key] = 1
-
-        c1, c2, c3 = st.columns([1, 1, 2])
-        total_steps = len(example["steps"])
-        if c1.button("Reveal Next Step", disabled=st.session_state[step_key] >= total_steps, use_container_width=True):
-            st.session_state[step_key] += 1
-        if c2.button("Show All Steps", use_container_width=True):
+        elif st.session_state[step_key] > total_steps:
             st.session_state[step_key] = total_steps
-        if c3.button("Reset Steps"):
-            st.session_state[step_key] = 1
 
-        for step in example["steps"][: st.session_state[step_key]]:
+        shown_steps = st.session_state[step_key]
+        c1, c2, c3, c4 = st.columns([1.2, 1.2, 1.0, 2.0])
+        c1.button(
+            "Reveal Next Step",
+            disabled=shown_steps >= total_steps,
+            use_container_width=True,
+            on_click=_step_inc,
+            args=(step_key, total_steps),
+        )
+        c2.button(
+            "Show All Steps",
+            disabled=shown_steps >= total_steps,
+            use_container_width=True,
+            on_click=_step_set,
+            args=(step_key, total_steps),
+        )
+        c3.button(
+            "Reset Steps",
+            disabled=shown_steps <= 1,
+            use_container_width=True,
+            on_click=_step_set,
+            args=(step_key, 1),
+        )
+        c4.progress(shown_steps / total_steps, text=f"Step {shown_steps} of {total_steps}")
+
+        for step in example["steps"][:shown_steps]:
             st.markdown(f"**{step['heading']}**")
             st.latex(step["latex"])
 
-        if st.session_state[step_key] >= total_steps and example.get("exam_tip"):
-            st.success(f"💡 **Examiner Tip:** {example['exam_tip']}")
+        if shown_steps >= total_steps:
+            if example.get("exam_tip"):
+                st.success(f"💡 **Examiner Tip:** {example['exam_tip']}")
+            if example.get("common_pitfall"):
+                st.warning(f"⚠️ **Common Pitfall to Avoid:** {example['common_pitfall']}")
+
+        act_l, act_r = st.columns(2)
+        act_l.page_link("pages/2_Practice.py", label="✏️ Practice this topic →", use_container_width=True)
+        act_r.page_link("pages/5_AI_Tutor.py", label="🤖 Ask AI Tutor about this method →", use_container_width=True)
+
+    with st.expander(f"📋 Quick Index: All {len(all_topic_examples)} Examples in {topic['title']}", expanded=False):
+        for idx_i, ex_item in enumerate(all_topic_examples, start=1):
+            lvl_i = level_badges.get(ex_item.get("level", ""), ex_item.get("level", ""))
+            sub_i = ex_item.get("subtopic", "")
+            m_i = f" ({ex_item['marks']} marks)" if ex_item.get("marks") else ""
+            st.markdown(f"**{idx_i}. {ex_item['title']}** — {lvl_i} · `{sub_i}`{m_i}")
+else:
+    st.info("No worked examples match your current grade-level or keyword filter. Try selecting **All Levels** or clearing the search box.")
 
 st.divider()
 st.subheader("🎛️ Interactive Mathematical Explorer")
 
-viz_type = examples[0].get("visualizer", "quadratic") if examples else "quadratic"
+viz_type = (
+    active_example.get("visualizer")
+    if active_example and active_example.get("visualizer")
+    else (all_topic_examples[0].get("visualizer", "quadratic") if all_topic_examples else "quadratic")
+)
 
 if viz_type == "proof":
     col_ctrl, col_plot = st.columns([1, 2])

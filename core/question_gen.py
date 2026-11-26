@@ -33,6 +33,35 @@ def generate_random_question(topic_code: str, difficulty: str = "Exam-style") ->
 
 
 def _gen_proof(difficulty: str) -> dict[str, Any]:
+    if difficulty == "Challenge" and random.random() < 0.5:
+        # Partial fractions: (p*x + q) / ((x - a)(x + b)) = A/(x - a) + B/(x + b) -> find A + B
+        a = random.choice([1, 2, 3])
+        b = random.choice([1, 2, 4])
+        A = random.choice([2, 3, 4, 5])
+        B = random.choice([-3, -2, 2, 3, 4])
+        p = A + B
+        q = A * b - B * a
+        q_str = f"+ {q}" if q >= 0 else f"- {abs(q)}"
+        return {
+            "id": None,
+            "topic_code": "PURE-PROOF",
+            "difficulty": difficulty,
+            "question_type": "numeric",
+            "prompt_latex": (
+                rf"\text{{Given }} \frac{{{p}x {q_str}}}{{(x - {a})(x + {b})}} \equiv "
+                rf"\frac{{A}}{{x - {a}}} + \frac{{B}}{{x + {b}}}, \text{{ find }} A + B."
+            ),
+            "correct_expr": str(p),
+            "answer_format_hint": "Enter an integer",
+            "hints": [
+                f"Multiply through: {p}x {q_str} ≡ A(x + {b}) + B(x - {a}).",
+                "Compare the coefficient of x on both sides (or substitute x = a and x = -b).",
+            ],
+            "solution_latex": rf"A = {A}, \; B = {B} \implies A + B = {p}.",
+            "marks": 3,
+            "is_generated": True,
+        }
+
     # Factor theorem: f(x) = x^3 + b x^2 + k x + d has factor (x - r) -> solve for k
     r = random.choice([2, 3, -2, -1])
     b = random.choice([-4, -2, 1, 2, 3])
@@ -172,6 +201,29 @@ def _gen_series(difficulty: str) -> dict[str, Any]:
             "hints": ["Use u_n = a + (n - 1)d.", f"Compute {a} + ({n - 1})({d})."],
             "solution_latex": rf"u_{{{n}}} = {a} + ({n - 1})({d}) = {un}.",
             "marks": 2,
+            "is_generated": True,
+        }
+
+    if difficulty == "Challenge" and random.random() < 0.5:
+        # Binomial expansion coefficient of x^2 in (1 + k x)^n
+        n_pow = random.choice([4, 5, 6, 7])
+        k_val = random.choice([-3, -2, 2, 3, 4])
+        coeff = math.comb(n_pow, 2) * (k_val**2)
+        sign_k = f"+ {k_val}x" if k_val > 0 else f"- {abs(k_val)}x"
+        return {
+            "id": None,
+            "topic_code": "PURE-SEQ",
+            "difficulty": difficulty,
+            "question_type": "numeric",
+            "prompt_latex": rf"\text{{Find the coefficient of }} x^2 \text{{ in the binomial expansion of }} (1 {sign_k})^{{{n_pow}}}.",
+            "correct_expr": str(coeff),
+            "answer_format_hint": "Enter an integer",
+            "hints": [
+                f"The x² term is C({n_pow}, 2) * ({k_val}x)^2.",
+                f"C({n_pow}, 2) = {math.comb(n_pow, 2)} and ({k_val})^2 = {k_val**2}.",
+            ],
+            "solution_latex": rf"\binom{{{n_pow}}}{{2}}({k_val})^2 = {math.comb(n_pow, 2)} \times {k_val**2} = {coeff}.",
+            "marks": 3,
             "is_generated": True,
         }
 
@@ -318,6 +370,30 @@ def _gen_calculus(difficulty: str) -> dict[str, Any]:
             "answer_format_hint": "Enter a number",
             "hints": [f"Antiderivative F(x) = {sp.latex(antideriv)}.", f"Compute F({high}) - F({low})."],
             "solution_latex": rf"\Big[{sp.latex(antideriv)}\Big]_{{{low}}}^{{{high}}} = {val}.",
+            "marks": 3,
+            "is_generated": True,
+        }
+
+    if difficulty == "Challenge" and random.random() < 0.5:
+        # Chain rule differentiation of (a*x + b)^n
+        a_c = random.choice([2, 3, 4, 5])
+        b_c = random.choice([-4, -3, -1, 1, 2, 5])
+        n_c = random.choice([3, 4, 5])
+        expr_c = (a_c * x + b_c) ** n_c
+        deriv_c = sp.diff(expr_c, x)
+        return {
+            "id": None,
+            "topic_code": "PURE-CALC",
+            "difficulty": difficulty,
+            "question_type": "symbolic",
+            "prompt_latex": rf"\text{{Use the chain rule to differentiate }} y = {sp.latex(expr_c)} \text{{ with respect to }} x.",
+            "correct_expr": str(deriv_c),
+            "answer_format_hint": "Enter an expression in x (factored or expanded)",
+            "hints": [
+                f"Let u = {a_c}x {'+' if b_c >= 0 else '-'} {abs(b_c)} so y = u^{n_c}.",
+                f"Multiply n*u^(n-1) by du/dx = {a_c}.",
+            ],
+            "solution_latex": rf"\frac{{dy}}{{dx}} = {n_c * a_c}({sp.latex(a_c * x + b_c)})^{{{n_c - 1}}}.",
             "marks": 3,
             "is_generated": True,
         }
@@ -543,6 +619,31 @@ def _gen_kinematics(difficulty: str) -> dict[str, Any]:
 
 
 def _gen_forces(difficulty: str) -> dict[str, Any]:
+    if difficulty == "Challenge" and random.random() < 0.5:
+        # Rough inclined plane (3-4-5 triangle: sin=3/5, cos=4/5) -> acceleration down slope
+        mu = random.choice([0.1, 0.2, 0.25, 0.3, 0.5])
+        acc = round(9.8 * (0.6 - mu * 0.8), 3)
+        return {
+            "id": None,
+            "topic_code": "MECH-FORCE",
+            "difficulty": difficulty,
+            "question_type": "numeric",
+            "prompt_latex": (
+                rf"\text{{A block slides down a rough plane inclined at }} \alpha \; "
+                rf"\left(\sin\alpha = \frac{{3}}{{5}}, \; \cos\alpha = \frac{{4}}{{5}}\right) \text{{ with }} \mu = {mu}. "
+                rf"\text{{ Taking }} g = 9.8, \text{{ find its acceleration down the slope in m s}}^{{-2}}."
+            ),
+            "correct_expr": f"{acc:g}",
+            "answer_format_hint": "Enter a decimal (m s^-2)",
+            "hints": [
+                "R = mg cos(α) = 0.8mg and F_max = μR = 0.8μmg.",
+                "mg sin(α) - μmg cos(α) = ma -> a = g(0.6 - 0.8μ).",
+            ],
+            "solution_latex": rf"a = 9.8(0.6 - 0.8 \times {mu}) = {acc:g}\,\text{{m s}}^{{-2}}.",
+            "marks": 4,
+            "is_generated": True,
+        }
+
     m = random.choice([4, 5, 8, 10, 12])
     mu = random.choice([0.2, 0.25, 0.3, 0.4, 0.5])
     f_max = round(mu * m * 9.8, 3)
@@ -565,6 +666,32 @@ def _gen_forces(difficulty: str) -> dict[str, Any]:
 
 
 def _gen_moments(difficulty: str) -> dict[str, Any]:
+    if difficulty == "Challenge" and random.random() < 0.5:
+        # Tilting plank: uniform 6m plank (mass M_p) on supports at C(1m from A) & D(d_b from B) -> max mass at B before tilting about D
+        m_plank = random.choice([20, 24, 30, 36, 40])
+        overhang = random.choice([1, 2])  # D is at 6 - overhang from A; CoM at 3m -> lever arm from D is (3 - overhang)
+        arm_com = 3 - overhang
+        m_max = sp.Rational(m_plank * arm_com, overhang)
+        return {
+            "id": None,
+            "topic_code": "MECH-MOM",
+            "difficulty": difficulty,
+            "question_type": "numeric",
+            "prompt_latex": (
+                rf"\text{{A uniform }} 6\,\text{{m plank of mass }} {m_plank}\,\text{{kg rests on supports at }} C \; (1\,\text{{m from }} A) "
+                rf"\text{{ and }} D \; ({overhang}\,\text{{m from }} B). \text{{ Find the maximum mass (in kg) at }} B \text{{ before tilting about }} D."
+            ),
+            "correct_expr": str(m_max),
+            "answer_format_hint": "Enter a number (kg)",
+            "hints": [
+                "On the point of tilting about D, R_C = 0.",
+                f"Take moments about D: {m_plank}g({arm_com}) = Mg({overhang}).",
+            ],
+            "solution_latex": rf"{overhang}Mg = {m_plank}g({arm_com}) \implies M = {sp.latex(m_max)}\,\text{{kg}}.",
+            "marks": 4,
+            "is_generated": True,
+        }
+
     L = random.choice([4, 6, 8])
     W_beam = random.choice([80, 100, 120, 160])
     W_load = random.choice([40, 60, 80])
